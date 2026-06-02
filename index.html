@@ -2,55 +2,378 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <title>Frontend Mentor | Four card feature section</title>
-  <style>
-    .attribution { font-size: 11px; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
+  <title>AdOptimizer Pro — Google Ads & Analytics Optimiser</title>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Reliable, efficient delivery</h1>
-      <h1>Powered by Technology</h1>
-      <p>Our Artificial Intelligence powered tools use millions of project data points to ensure that your project is successful</p>
-    </header>
 
-    <div class="cards">
-      <div class="cyan box">
-        <h2>Supervisor</h2>
-        <p>Monitors activity to identify project roadblocks</p>
-        <img class="card-image" src="images/icon-supervisor.svg" alt="">
-      </div>
-      <div class="middle-box">
-        <div class="red box">
-          <h2>Team Builder</h2>
-          <p>Scans our talent network to create the optimal team for your project</p>
-          <img class="card-image" src="images/icon-team-builder.svg" alt="">
+<!-- ─── Navigation ──────────────────────────────────────────────────────────── -->
+<nav id="main-nav" class="nav nav--hidden">
+  <div class="nav__brand" onclick="Router.navigate('home')">
+    <span class="nav__logo">⚡</span>
+    <span class="nav__name">AdOptimizer<span class="nav__pro">Pro</span></span>
+  </div>
+  <div class="nav__links">
+    <button class="nav-link" data-view="dashboard" onclick="Router.navigate('dashboard')">Dashboard</button>
+    <button class="nav-link" data-view="upload"    onclick="Router.navigate('upload')">Upload</button>
+    <button class="nav-link" data-view="report"    onclick="Router.navigate('report')">Action Plan</button>
+  </div>
+  <div class="nav__actions">
+    <button class="btn btn--ghost btn--sm" onclick="resetApp()">Start Over</button>
+  </div>
+</nav>
+
+<!-- ─── View: Home ──────────────────────────────────────────────────────────── -->
+<section id="view-home" class="view" aria-hidden="true">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero__inner">
+      <div class="hero__content">
+        <span class="hero__badge">AI-Powered · Free · No Account Needed</span>
+        <h1 class="hero__title">Optimise Your Google Ads &amp; Analytics to <span class="hero__accent">Maximise ROI</span></h1>
+        <p class="hero__desc">Upload screenshots of your Google Ads, Analytics, Search Console, and Merchant Centre. Get a prioritised action plan with predicted performance improvements — then track your score as you implement each step.</p>
+        <div class="hero__cta-row">
+          <button class="btn btn--primary btn--lg" onclick="Router.navigate('setup')">Start Optimising Free →</button>
+          <p class="hero__cta-note">No login required · 100% private · Works in browser</p>
         </div>
-        <div class="orange box">
-          <h2>Karma</h2>
-          <p>Regularly evaluates our talent to ensure quality</p>
-          <img class="card-image" src="images/icon-karma.svg" alt="">
+        <div class="hero__stats">
+          <div class="hero__stat"><strong>82</strong><span>Optimisation checks</span></div>
+          <div class="hero__stat"><strong>4</strong><span>Google platforms</span></div>
+          <div class="hero__stat"><strong>8+</strong><span>Ecommerce platforms</span></div>
         </div>
       </div>
-      <div class="blue box">
-        <h2>Calculator</h2>
-        <p>Uses data from past projects to provide better delivery estimates</p>
-        <img class="card-image" src="images/icon-calculator.svg" alt="">
+      <div class="hero__visual" aria-hidden="true">
+        <div class="hero__mock-dash">
+          <div class="mock-card mock-card--blue">
+            <div class="mock-gauge" style="--c:#4285F4;--s:73">
+              <svg viewBox="0 0 80 80" width="72" height="72">
+                <circle cx="40" cy="40" r="32" fill="none" stroke="#e8eaed" stroke-width="6"/>
+                <circle cx="40" cy="40" r="32" fill="none" stroke="#4285F4" stroke-width="6"
+                  stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="54"
+                  transform="rotate(-90 40 40)"/>
+                <text x="40" y="40" dominant-baseline="central" text-anchor="middle"
+                  fill="#4285F4" font-weight="700" font-size="14" font-family="Inter,sans-serif">73</text>
+              </svg>
+            </div>
+            <span>Google Ads</span>
+          </div>
+          <div class="mock-card mock-card--red">
+            <div class="mock-gauge">
+              <svg viewBox="0 0 80 80" width="72" height="72">
+                <circle cx="40" cy="40" r="32" fill="none" stroke="#e8eaed" stroke-width="6"/>
+                <circle cx="40" cy="40" r="32" fill="none" stroke="#EA4335" stroke-width="6"
+                  stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="86"
+                  transform="rotate(-90 40 40)"/>
+                <text x="40" y="40" dominant-baseline="central" text-anchor="middle"
+                  fill="#EA4335" font-weight="700" font-size="14" font-family="Inter,sans-serif">57</text>
+              </svg>
+            </div>
+            <span>Analytics</span>
+          </div>
+          <div class="mock-card mock-card--green">
+            <div class="mock-gauge">
+              <svg viewBox="0 0 80 80" width="72" height="72">
+                <circle cx="40" cy="40" r="32" fill="none" stroke="#e8eaed" stroke-width="6"/>
+                <circle cx="40" cy="40" r="32" fill="none" stroke="#34A853" stroke-width="6"
+                  stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="32"
+                  transform="rotate(-90 40 40)"/>
+                <text x="40" y="40" dominant-baseline="central" text-anchor="middle"
+                  fill="#34A853" font-weight="700" font-size="14" font-family="Inter,sans-serif">84</text>
+              </svg>
+            </div>
+            <span>Search</span>
+          </div>
+          <div class="mock-card mock-card--yellow">
+            <div class="mock-gauge">
+              <svg viewBox="0 0 80 80" width="72" height="72">
+                <circle cx="40" cy="40" r="32" fill="none" stroke="#e8eaed" stroke-width="6"/>
+                <circle cx="40" cy="40" r="32" fill="none" stroke="#FBBC05" stroke-width="6"
+                  stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="110"
+                  transform="rotate(-90 40 40)"/>
+                <text x="40" y="40" dominant-baseline="central" text-anchor="middle"
+                  fill="#FBBC05" font-weight="700" font-size="14" font-family="Inter,sans-serif">45</text>
+              </svg>
+            </div>
+            <span>Shopping</span>
+          </div>
+        </div>
+        <div class="mock-steps">
+          <div class="mock-step mock-step--done"><span>✓</span> Conversion tracking set up</div>
+          <div class="mock-step mock-step--done"><span>✓</span> Negative keywords added</div>
+          <div class="mock-step mock-step--active"><span></span> Enable Enhanced Conversions</div>
+          <div class="mock-step"><span></span> Fix feed disapprovals</div>
+        </div>
       </div>
     </div>
   </div>
-  <footer>
-    <p class="attribution">
-      Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
-      Coded by <a href="#">Alphonzo Escolar</a>.
-    </p>
-  </footer>
+
+  <!-- Features -->
+  <div class="features">
+    <div class="features__inner">
+      <h2 class="section-title">Everything you need to dominate Google</h2>
+      <div class="features__grid">
+        <div class="feature-card feature-card--blue">
+          <div class="feature-card__icon">📊</div>
+          <h3>Multi-Platform Analysis</h3>
+          <p>Covers Google Ads, Analytics 4, Search Console, and Merchant Centre in a single workflow</p>
+        </div>
+        <div class="feature-card feature-card--red">
+          <div class="feature-card__icon">🏪</div>
+          <h3>Ecommerce Intelligence</h3>
+          <p>Platform-specific guidance for Shopify, WooCommerce, Wix, BigCommerce, Magento &amp; more</p>
+        </div>
+        <div class="feature-card feature-card--yellow">
+          <div class="feature-card__icon">⚡</div>
+          <h3>Prioritised Action Plan</h3>
+          <p>82 checks across 4 platforms, ordered by impact. Quick wins highlighted for immediate results</p>
+        </div>
+        <div class="feature-card feature-card--green">
+          <div class="feature-card__icon">📈</div>
+          <h3>Live Score Tracking</h3>
+          <p>Watch your optimisation score improve in real time as you tick off each completed step</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Platform support -->
+  <div class="platforms-section">
+    <div class="platforms-section__inner">
+      <p class="platforms-section__label">Supports all major ecommerce platforms</p>
+      <div class="platforms-section__chips">
+        <span class="chip">🟢 Shopify</span>
+        <span class="chip">🟣 WooCommerce</span>
+        <span class="chip">🔵 Wix</span>
+        <span class="chip">🔷 BigCommerce</span>
+        <span class="chip">🟠 Magento</span>
+        <span class="chip">⬛ Squarespace</span>
+        <span class="chip">🟡 PrestaShop</span>
+        <span class="chip">⚪ Custom</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA banner -->
+  <div class="cta-banner">
+    <div class="cta-banner__inner">
+      <h2>Ready to boost your Google performance?</h2>
+      <p>Upload your screenshots and get your personalised optimisation score in under 2 minutes.</p>
+      <button class="btn btn--primary btn--lg" onclick="Router.navigate('setup')">Get My Optimisation Score →</button>
+    </div>
+  </div>
+
+</section>
+
+<!-- ─── View: Setup ─────────────────────────────────────────────────────────── -->
+<section id="view-setup" class="view" aria-hidden="true">
+  <div class="setup-wrap">
+    <div class="setup-header">
+      <h2>Set Up Your Optimisation Audit</h2>
+      <p>Tell us which platforms to analyse and your ecommerce stack for tailored recommendations.</p>
+    </div>
+
+    <!-- Progress dots -->
+    <div class="setup-progress">
+      <div class="progress-dot progress-dot--active" id="pdot-1">
+        <span class="progress-dot__num">1</span>
+        <span class="progress-dot__label">Platforms</span>
+      </div>
+      <div class="progress-line"></div>
+      <div class="progress-dot" id="pdot-2">
+        <span class="progress-dot__num">2</span>
+        <span class="progress-dot__label">Ecommerce</span>
+      </div>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="setup-step setup-step--active" id="sstep-1">
+      <h3>Which platforms do you want to optimise?</h3>
+      <p class="setup-step__sub">Select all that apply.</p>
+      <div class="platform-grid">
+        <div class="platform-card" data-platform="google_ads" onclick="togglePlatform(this)">
+          <div class="platform-card__icon">🎯</div>
+          <h4>Google Ads</h4>
+          <p>Search, Display, Shopping &amp; Performance Max</p>
+        </div>
+        <div class="platform-card" data-platform="ga4" onclick="togglePlatform(this)">
+          <div class="platform-card__icon">📊</div>
+          <h4>Google Analytics 4</h4>
+          <p>Events, conversions, audiences &amp; e-commerce</p>
+        </div>
+        <div class="platform-card" data-platform="search_console" onclick="togglePlatform(this)">
+          <div class="platform-card__icon">🔍</div>
+          <h4>Search Console</h4>
+          <p>SEO performance, indexing &amp; Core Web Vitals</p>
+        </div>
+        <div class="platform-card" data-platform="merchant_centre" onclick="togglePlatform(this)">
+          <div class="platform-card__icon">🛒</div>
+          <h4>Merchant Centre</h4>
+          <p>Product feeds, shopping listings &amp; promotions</p>
+        </div>
+      </div>
+      <div class="setup-actions">
+        <button class="btn btn--primary" id="btn-next" onclick="goSetupStep2()" disabled>Continue →</button>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="setup-step" id="sstep-2">
+      <h3>What's your ecommerce platform?</h3>
+      <p class="setup-step__sub">We'll tailor recommendations specifically for your platform.</p>
+      <div class="ecom-grid">
+        <div class="ecom-card" data-ecom="shopify"     onclick="selectEcom(this)"><span>🟢</span><span>Shopify</span></div>
+        <div class="ecom-card" data-ecom="woocommerce" onclick="selectEcom(this)"><span>🟣</span><span>WooCommerce</span></div>
+        <div class="ecom-card" data-ecom="wix"         onclick="selectEcom(this)"><span>🔵</span><span>Wix</span></div>
+        <div class="ecom-card" data-ecom="bigcommerce" onclick="selectEcom(this)"><span>🔷</span><span>BigCommerce</span></div>
+        <div class="ecom-card" data-ecom="magento"     onclick="selectEcom(this)"><span>🟠</span><span>Magento</span></div>
+        <div class="ecom-card" data-ecom="squarespace" onclick="selectEcom(this)"><span>⬛</span><span>Squarespace</span></div>
+        <div class="ecom-card" data-ecom="prestashop"  onclick="selectEcom(this)"><span>🟡</span><span>PrestaShop</span></div>
+        <div class="ecom-card" data-ecom="other"       onclick="selectEcom(this)"><span>⚪</span><span>Other / Custom</span></div>
+      </div>
+      <div class="setup-actions">
+        <button class="btn btn--ghost" onclick="goSetupStep1()">← Back</button>
+        <button class="btn btn--primary" id="btn-finish" onclick="finishSetup()" disabled>Start Upload →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── View: Upload ────────────────────────────────────────────────────────── -->
+<section id="view-upload" class="view" aria-hidden="true">
+  <div class="upload-wrap">
+    <div class="upload-header">
+      <h2>Upload Your Account Screenshots</h2>
+      <p>Take screenshots of your account dashboards and reports. The more context you provide, the more tailored your recommendations will be. You can also skip and proceed with the full checklist.</p>
+    </div>
+    <div id="upload-zones" class="upload-zones"></div>
+    <div class="upload-footer">
+      <button class="btn btn--ghost" onclick="Router.navigate('setup')">← Back to Setup</button>
+      <button class="btn btn--primary btn--lg" id="btn-analyze" onclick="startAnalysis()" disabled>
+        Analyse &amp; Generate Report →
+      </button>
+      <button class="btn btn--ghost" onclick="startAnalysis()">Skip &amp; use full checklist</button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── View: Analyzing ─────────────────────────────────────────────────────── -->
+<section id="view-analyzing" class="view" aria-hidden="true">
+  <div class="analyzing-wrap">
+    <div class="analyzing-rings" aria-hidden="true">
+      <div class="ring ring--1"></div>
+      <div class="ring ring--2"></div>
+      <div class="ring ring--3"></div>
+      <div class="ring__icon">🤖</div>
+    </div>
+    <h2>Analysing Your Accounts…</h2>
+    <p id="analyze-status" class="analyzing-status">Reading campaign structure…</p>
+    <div class="analyzing-track">
+      <div id="analyze-bar" class="analyzing-bar"></div>
+    </div>
+    <p class="analyzing-note">Generating your personalised optimisation report</p>
+  </div>
+</section>
+
+<!-- ─── View: Dashboard ─────────────────────────────────────────────────────── -->
+<section id="view-dashboard" class="view" aria-hidden="true">
+  <div class="dash-wrap">
+
+    <!-- Header -->
+    <div class="dash-header">
+      <div>
+        <h2>Optimisation Dashboard</h2>
+        <p>Your current scores across all selected platforms</p>
+      </div>
+      <div class="dash-header__actions">
+        <button class="btn btn--ghost btn--sm" onclick="Router.navigate('upload')">Re-upload</button>
+        <button class="btn btn--primary btn--sm" onclick="Router.navigate('report')">Full Action Plan →</button>
+      </div>
+    </div>
+
+    <!-- Overall score card -->
+    <div class="overall-card">
+      <div class="overall-card__gauge" id="overall-gauge"></div>
+      <div class="overall-card__body">
+        <h3>Overall Optimisation Score</h3>
+        <p id="overall-desc"></p>
+        <div id="score-breakdown" class="score-breakdown"></div>
+      </div>
+    </div>
+
+    <!-- Platform score cards -->
+    <div id="platform-cards" class="platform-cards-grid"></div>
+
+    <!-- Two-column: predictions + quick wins -->
+    <div class="dash-bottom">
+      <div class="predictions-card">
+        <h3>📈 Predicted Improvements</h3>
+        <p class="predictions-card__sub">Estimated gains after completing all steps</p>
+        <div id="predictions-list" class="predictions-list"></div>
+      </div>
+      <div class="quick-wins-card">
+        <h3>⚡ Quick Wins</h3>
+        <p class="quick-wins-card__sub">High-impact, low-effort tasks to do first</p>
+        <div id="quick-wins" class="quick-wins-list"></div>
+        <button class="btn btn--primary btn--block" onclick="Router.navigate('report')">See Full Action Plan →</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── View: Report ────────────────────────────────────────────────────────── -->
+<section id="view-report" class="view" aria-hidden="true">
+  <div class="report-wrap">
+
+    <!-- Header -->
+    <div class="report-header">
+      <div>
+        <h2>Optimisation Action Plan</h2>
+        <p>Tick steps as you complete them — your score updates instantly.</p>
+      </div>
+      <div id="report-scores" class="report-scores"></div>
+    </div>
+
+    <!-- Filters -->
+    <div class="report-filters">
+      <div id="platform-tabs" class="platform-tabs"></div>
+      <div class="filter-row">
+        <select id="priority-filter" onchange="applyFilters()">
+          <option value="all">All Priorities</option>
+          <option value="high">Critical / High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <select id="status-filter" onchange="applyFilters()">
+          <option value="all">All Status</option>
+          <option value="pending">Pending</option>
+          <option value="complete">Completed</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Progress summary -->
+    <div id="progress-bar-wrap" class="progress-bar-wrap"></div>
+
+    <!-- Two-column layout: steps + predictions -->
+    <div class="report-body">
+      <div id="steps-list" class="steps-list"></div>
+      <aside class="report-aside">
+        <div class="aside-predictions">
+          <h4>📈 Predicted Improvements</h4>
+          <div id="report-predictions-list" class="predictions-list"></div>
+        </div>
+      </aside>
+    </div>
+
+  </div>
+</section>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
